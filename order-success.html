@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ShopEasy - Order Success</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff !important;
+            /* WHITE BACKGROUND */
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* NAVBAR - EXACTLY LIKE INDEX */
+        .navbar {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white !important;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffd700 !important;
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggler {
+            border: none !important;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.2) !important;
+            border-radius: 8px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none !important;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+
+        /* MOBILE MENU - PURPLE GRADIENT LIKE INDEX */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2) !important;
+            z-index: 1050;
+            transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .mobile-menu.show {
+            right: 0;
+        }
+
+        .menu-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(102, 126, 234, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .menu-title {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .close-menu-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .close-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg) scale(1.05);
+        }
+
+        .mobile-menu-nav {
+            padding: 1rem 0;
+        }
+
+        .mobile-menu-nav .nav-link {
+            color: white !important;
+            padding: 1.2rem 1.8rem;
+            border-radius: 0 20px 20px 0;
+            margin: 0.3rem 1rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-nav .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(8px);
+            color: #ffd700 !important;
+        }
+
+        .mobile-menu-nav .nav-link.active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* SUCCESS CONTENT */
+        .success-section {
+            padding: 5rem 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .success-hero {
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .success-check {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 3rem;
+            box-shadow: 0 25px 70px rgba(16, 185, 129, 0.4);
+            animation: bounce 2s infinite;
+        }
+
+        .success-check::after {
+            content: '✅';
+            font-size: 4rem;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
+            border: 1px solid #f8f9fa;
+            margin-bottom: 3rem;
+        }
+
+        .success-subtitle {
+            color: #059669;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .order-details-card {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border: 2px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.15);
+        }
+
+        .order-id {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #059669;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .order-date {
+            color: #22c55e;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .order-items {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .order-item-success {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+        }
+
+        .order-item-success:hover {
+            background: #f1f5f9;
+            transform: translateX(5px);
+        }
+
+        .order-image-success {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-right: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-total-display {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #10b981;
+            text-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+            margin: 2rem 0;
+        }
+
+        .delivery-info {
+            color: #22c55e;
+            font-weight: 600;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .btn-success-main {
+            height: 70px;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border: none;
+            box-shadow: 0 15px 45px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-success-main:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 60px rgba(255, 107, 107, 0.5);
+        }
+
+        .btn-orders {
+            height: 65px;
+            border-radius: 22px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: 3px solid #ff6b6b;
+            color: #ff6b6b;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-orders:hover {
+            background: #ff6b6b;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(255, 107, 107, 0.4);
+        }
+
+        /* FOOTER - EXACTLY LIKE INDEX */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #1a252f);
+            color: white;
+            padding: 4rem 1rem 2rem;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-box h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            /* Fallback for non-Webkit browsers */
+        }
+
+        .footer-box h4 {
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #ecf0f1;
+        }
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+        .footer-box ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-box a {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-box a:hover {
+            color: #ff6b6b;
+            transform: translateX(8px);
+            text-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-weight: 500;
+        }
+
+        @media (max-width: 992px) {
+            .success-section {
+                padding: 3rem 1rem;
+            }
+
+            .success-card {
+                padding: 2.5rem 2rem;
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR - IDENTICAL TO INDEX -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">🛒 ShopEasy</a>
+            <div class="navbar-collapse d-none d-lg-flex" id="navbarNavDesktop">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">🏠 Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">📦 Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">📂 Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">🛒 Cart</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold fs-5" href="my-orders.html">📋 Orders</a>
+                    </li>
+                </ul>
+            </div>
+            <button class="navbar-toggler d-lg-none" type="button" onclick="toggleMobileMenu()">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU - IDENTICAL TO INDEX -->
+    <div class="mobile-menu-overlay" id="menuOverlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <div class="menu-title">Menu</div>
+            <button class="close-menu-btn" onclick="closeMobileMenu()">✕</button>
+        </div>
+        <ul class="mobile-menu-nav navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html">🏠 Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">📦 Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">📂 Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="cart.html">🛒 Cart</a></li>
+            <li class="nav-item"><a class="nav-link active fw-bold" href="my-orders.html">📋 Orders</a></li>
+        </ul>
+    </div>
+
+    <!-- SUCCESS SECTION -->
+    <section class="success-section">
+        <div class="success-check"></div>
+        <h1 class="success-hero">Order Confirmed!</h1>
+        <p class="success-subtitle">Thank you for shopping with us! Your order has been placed successfully 🎉</p>
+
+        <div class="success-card">
+            <!-- ORDER DETAILS -->
+            <div class="order-details-card">
+                <div class="order-id" id="orderId">#ORDER123456</div>
+                <div class="order-date" id="orderDate">Placed today at 11:14 AM</div>
+                <div style="color: #10b981; font-weight: 700; font-size: 1.2rem; margin-top: 1rem;">
+                    📧 Confirmation email sent! 📦 Ships in 2-3 days
+                </div>
+            </div>
+
+            <!-- ORDER ITEMS -->
+            <div class="order-items">
+                <h4 style="font-size: 1.4rem; font-weight: 800; color: #333; margin-bottom: 1.5rem;">
+                    📦 Your Order Items
+                </h4>
+                <div id="orderItemsList"></div>
+            </div>
+
+            <!-- TOTAL & DELIVERY -->
+            <div class="row g-4 align-items-center mb-5">
+                <div class="col-md-6">
+                    <div class="order-total-display" id="orderTotal">₹0</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="delivery-info">
+                        🚚 Free Delivery • 3-5 Business Days • Track Order
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <a href="products.html"
+                        class="btn btn-success-main w-100 text-white text-decoration-none d-flex align-items-center justify-content-center fw-bold">
+                        🛍️ Continue Shopping
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <button class="btn w-100 btn-orders d-flex align-items-center justify-content-center fw-bold"
+                        onclick="viewAllOrders()">
+                        📋 View All Orders
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER - IDENTICAL TO INDEX -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>🛒 ShopEasy</h3>
+                <p style="color: #bdc3c7; line-height: 1.6;">Your trusted online shopping partner delivering premium
+                    quality products across India.</p>
+            </div>
+            <div class="footer-box">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">🏠 Home</a></li>
+                    <li><a href="products.html">📦 Products</a></li>
+                    <li><a href="categories.html">📂 Categories</a></li>
+                    <li><a href="cart.html">🛒 Cart</a></li>
+                    <li><a href="my-orders.html">📋 Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-box">
+                <h4>Support</h4>
+                <p><strong>Email:</strong> support@shopeasy.com</p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+                <p><strong>Hyderabad, Telangana</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ShopEasy | All Rights Reserved | Made with ❤️ in Hyderabad</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // MOBILE MENU FUNCTIONS - IDENTICAL TO INDEX
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('show');
+            document.getElementById('menuOverlay').classList.toggle('show');
+            document.body.classList.toggle('menu-open');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('show');
+            document.getElementById('menuOverlay').classList.remove('show');
+            document.body.classList.remove('menu-open');
+        }
+
+        // LOAD LAST ORDER
+        function loadLastOrder() {
+            const orders = JSON.parse(localStorage.getItem("orders")) || [];
+            if (orders.length === 0) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            const lastOrder = orders[0];
+            document.getElementById("orderId").textContent = `#${lastOrder.id.toString().slice(-6)}`;
+            document.getElementById("orderDate").textContent = `Placed ${new Date(lastOrder.timestamp).toLocaleString('en-IN', {
+                day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            })}`;
+            document.getElementById("orderTotal").textContent = `₹${lastOrder.total.toLocaleString()}`;
+
+            // SHOW ORDER ITEMS
+            const itemsContainer = document.getElementById("orderItemsList");
+            let itemsHtml = '';
+            lastOrder.items.forEach(item => {
+                itemsHtml += `
+                    <div class="order-item-success">
+                        <img src="${item.image}" class="order-image-success" alt="${item.name}" 
+                             onerror="this.src='https://via.placeholder.com/80x80/ff6b6b/white?text=${item.name.substring(0, 2).toUpperCase()}'">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1 fw-bold" style="font-size: 1.1rem;">${item.name}</h6>
+                            <small class="text-muted" style="font-weight: 600;">Qty: ${item.quantity}</small>
+                        </div>
+                        <div class="text-end fw-bold text-success fs-5">
+                            ₹${(item.price * item.quantity).toLocaleString()}
+                        </div>
+                    </div>
+                `;
+            });
+            itemsContainer.innerHTML = itemsHtml;
+        }
+
+        // VIEW ALL ORDERS - GO TO MY ORDERS PAGE
+        function viewAllOrders() {
+            window.location.href = "order.html";
+        }
+
+        // INIT
+        document.addEventListener('DOMContentLoaded', function () {
+            loadLastOrder();
+            document.querySelectorAll('.mobile-menu-nav .nav-link').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+        });
+    </script>
+</body>
+
+</html>

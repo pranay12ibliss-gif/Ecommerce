@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ShopEasy - Categories</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff !important;
+            /* WHITE BACKGROUND */
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* NAVBAR - SAME AS INDEX */
+        .navbar {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffd700 !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggler {
+            border: none !important;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none !important;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+
+        /* MOBILE MENU - PURPLE LIKE INDEX */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2) !important;
+            z-index: 1050;
+            transition: right 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .mobile-menu.show {
+            right: 0;
+        }
+
+        .menu-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-title {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .close-menu-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .mobile-menu-nav {
+            padding: 1rem 0;
+        }
+
+        .mobile-menu-nav .nav-link {
+            color: white !important;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.1rem;
+        }
+
+        .mobile-menu-nav .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffd700 !important;
+        }
+
+        /* CATEGORIES SECTION */
+        .categories-section {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-text {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .btn-shop {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-shop:hover {
+            background: linear-gradient(135deg, #ee5a24, #ff6b6b);
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        /* FOOTER - SAME AS INDEX */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 1rem 1rem;
+            margin-top: 5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-box h3,
+        .footer-box h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+        .footer-box ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-box a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-box a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            margin-top: 2rem;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .categories-section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR - SAME AS INDEX -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">🛒 ShopEasy</a>
+
+            <!-- DESKTOP NAV -->
+            <div class="navbar-collapse d-none d-lg-flex" id="navbarNavDesktop">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">🏠 Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">📦 Products</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold fs-5" href="categories.html">📂
+                            Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">🛒 Cart</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">👤 Account</a></li>
+                </ul>
+            </div>
+
+            <!-- MOBILE HAMBURGER -->
+            <button class="navbar-toggler d-lg-none" type="button" onclick="toggleMobileMenu()">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU SLIDER - PURPLE LIKE INDEX -->
+    <div class="mobile-menu-overlay" id="menuOverlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <div class="menu-title">Menu</div>
+            <button class="close-menu-btn" onclick="closeMobileMenu()">✕</button>
+        </div>
+        <ul class="mobile-menu-nav navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html">🏠 Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">📦 Products</a></li>
+            <li class="nav-item"><a class="nav-link active fw-bold" href="categories.html">📂 Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="cart.html">🛒 Cart</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html">👤 Account</a></li>
+        </ul>
+    </div>
+
+    <!-- CATEGORIES SECTION - YOUR IMAGES -->
+    <section class="categories-section">
+        <h2 class="section-title">Shop by Categories 🛍️</h2>
+        <div class="category-grid">
+            <!-- Electronics -->
+            <div class="category-card">
+                <img src="driyer.jpg" alt="Electronics">
+                <div class="card-body">
+                    <h5 class="card-title">Electronics</h5>
+                    <p class="card-text">
+                        Explore the latest gadgets, smartphones, and electronic accessories for your home and office.
+                    </p>
+                    <a href="products.html" class="btn-shop">Shop Now</a>
+                </div>
+            </div>
+
+            <!-- Fashion -->
+            <div class="category-card">
+                <img src="shirt.jpg" alt="Fashion">
+                <div class="card-body">
+                    <h5 class="card-title">Fashion</h5>
+                    <p class="card-text">
+                        Latest clothing, shoes, and accessories to keep your style on point.
+                    </p>
+                    <a href="products.html" class="btn-shop">Shop Now</a>
+                </div>
+            </div>
+
+            <!-- Home & Furniture -->
+            <div class="category-card">
+                <img src="home.jpg" alt="Home & Furniture">
+                <div class="card-body">
+                    <h5 class="card-title">Home & Furniture</h5>
+                    <p class="card-text">
+                        Upgrade your living space with stylish furniture and home essentials.
+                    </p>
+                    <a href="products.html" class="btn-shop">Shop Now</a>
+                </div>
+            </div>
+
+            <!-- Beauty -->
+            <div class="category-card">
+                <img src="beauty.jpg" alt="Beauty">
+                <div class="card-body">
+                    <h5 class="card-title">Beauty</h5>
+                    <p class="card-text">
+                        Find skincare, makeup, and wellness products to look and feel your best.
+                    </p>
+                    <a href="products.html" class="btn-shop">Shop Now</a>
+                </div>
+            </div>
+
+            <!-- Sports -->
+            <div class="category-card">
+                <img src="shoes.jpg" alt="Sports">
+                <div class="card-body">
+                    <h5 class="card-title">Sports</h5>
+                    <p class="card-text">
+                        Gear up with sports equipment, apparel, and accessories for all your activities.
+                    </p>
+                    <a href="products.html" class="btn-shop">Shop Now</a>
+                </div>
+            </div>
+
+            <!-- Books -->
+            <div class="category-card">
+                <img src="books.jpg" alt="Books">
+                <div class="card-body">
+                    <h5 class="card-title">Books</h5>
+                    <p class="card-text">
+                        Browse through a wide selection of books, from novels to educational guides.
+                    </p>
+                    <a href="products.html" class="btn-shop">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER - SAME AS INDEX -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>ShopEasy</h3>
+                <p>Your trusted online shopping partner.</p>
+            </div>
+            <div class="footer-box">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                </ul>
+            </div>
+            <div class="footer-box">
+                <h4>Contact</h4>
+                <p>Email: support@shopeasy.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ShopEasy | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // MOBILE MENU FUNCTIONS - SAME AS INDEX
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('show');
+            document.getElementById('menuOverlay').classList.toggle('show');
+            document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('show') ? 'hidden' : '';
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('show');
+            document.getElementById('menuOverlay').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Close menu when clicking links
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.mobile-menu-nav .nav-link').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+        });
+    </script>
+</body>
+
+</html>

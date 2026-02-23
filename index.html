@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ShopEasy - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff !important;
+            /* WHITE BACKGROUND */
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* NAVBAR - ORANGE (UNCHANGED) */
+        .navbar {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffd700 !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggler {
+            border: none !important;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none !important;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+
+
+        /* MOBILE MENU - PURPLE GRADIENT LIKE ALL PAGES */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2) !important;
+            z-index: 1050;
+            transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .mobile-menu.show {
+            right: 0;
+        }
+
+        .menu-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(102, 126, 234, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .menu-title {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .close-menu-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg) scale(1.05);
+        }
+
+        .mobile-menu-nav .nav-link {
+            color: white !important;
+            padding: 1.2rem 1.8rem;
+            border-radius: 0 20px 20px 0;
+            margin: 0.3rem 1rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .mobile-menu-nav .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(8px);
+            color: #ffd700 !important;
+        }
+
+        /* CAROUSEL - CLEAN NO SHADOW */
+        #mainCarousel {
+            margin-top: 1rem;
+        }
+
+        .carousel-item img {
+            height: 450px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1.5rem 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            /* NO BLACK SHADOW */
+        }
+
+        .carousel-caption h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700, #ffed4e, #ff6b6b);
+            background-size: 300% 300% !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            color: transparent !important;
+            animation: videoGradient 4s ease infinite !important;
+        }
+
+        /* CATEGORIES - CLEAN + WIDER */
+        .categories {
+            padding: 5rem 2rem;
+            /* MORE SIDE PADDING */
+            text-align: center;
+            background: white;
+            /* NO SHADOW */
+        }
+
+        .categories h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ff6b6b 100%);
+            background-size: 300% 300% !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            color: transparent !important;
+            animation: videoGradient 4s ease infinite !important;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            /* WIDER CARDS */
+            gap: 2.5rem;
+            /* MORE SPACE */
+            max-width: 1400px;
+            /* WIDER CONTAINER */
+            margin: 0 auto;
+            padding: 0 1rem;
+            /* SIDE PADDING */
+        }
+
+        .cat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem 2rem;
+            /* MORE INTERNAL SPACE */
+            border-radius: 25px;
+            font-size: 1.5rem;
+            /* BIGGER TEXT */
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            /* NO BLACK SHADOW - CLEAN */
+        }
+
+        .cat-card:hover {
+            transform: translateY(-15px) scale(1.08);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.3);
+            /* LIGHTER PURPLE GLOW */
+        }
+
+
+        /* PRODUCTS */
+        .products {
+            padding: 5rem 1rem;
+            background: #f8f9fa;
+        }
+
+        .products h2 {
+            text-align: center;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 50%, #ffd700 100%);
+            background-size: 300% 300% !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            color: transparent !important;
+            animation: videoGradient 4s ease infinite !important;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            padding: 1.5rem 2rem 1rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .product-card p {
+            padding: 0 2rem 2rem;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #ff6b6b;
+            margin-bottom: 0;
+        }
+
+        .product-card button {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .product-card button:hover {
+            background: linear-gradient(135deg, #ee5a24, #ff6b6b);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+
+        /* OFFER BANNER */
+        .offer-banner {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+
+            50% {
+                left: 100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .offer-banner h2 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .offer-banner button {
+            padding: 1.5rem 4rem;
+            font-size: 1.4rem;
+            background: white;
+            color: #ff6b6b;
+            border: none;
+            border-radius: 50px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .offer-banner button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* FOOTER - IDENTICAL TO ALL PAGES */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #1a252f);
+            color: white;
+            padding: 4rem 1rem 2rem;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-box h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffd700 50%, #ee5a24 100%);
+            background-size: 250% 250% !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            color: transparent !important;
+            animation: footerGlow 5s ease infinite !important;
+        }
+
+        .footer-box h4 {
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #ecf0f1;
+        }
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+        .footer-box ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-box a {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-box a:hover {
+            color: #ff6b6b;
+            transform: translateX(8px);
+            text-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-weight: 500;
+        }
+
+        /* VIDEO-TYPE ANIMATIONS */
+        @keyframes videoGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            25% {
+                background-position: 100% 50%;
+            }
+
+            50% {
+                background-position: 100% 100%;
+            }
+
+            75% {
+                background-position: 0% 100%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes brandShine {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes footerGlow {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 5px rgba(255, 107, 107, 0.3));
+            }
+
+            50% {
+                background-position: 100% 50%;
+                filter: drop-shadow(0 0 15px rgba(255, 107, 107, 0.6));
+            }
+        }
+
+        @media (max-width: 992px) {
+
+            .categories,
+            .products {
+                padding: 3rem 1rem;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR - SAME AS ALL PAGES -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">🛒 ShopEasy</a>
+            <div class="navbar-collapse d-none d-lg-flex" id="navbarNavDesktop">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active fw-bold fs-5" href="index.html">🏠 Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">📦 Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">📂 Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">🛒 Cart</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold fs-5" href="my-orders.html">📋 Orders</a></li>
+                </ul>
+            </div>
+            <button class="navbar-toggler d-lg-none" type="button" onclick="toggleMobileMenu()">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU - SAME AS ALL PAGES -->
+    <div class="mobile-menu-overlay" id="menuOverlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <div class="menu-title">Menu</div>
+            <button class="close-menu-btn" onclick="closeMobileMenu()">✕</button>
+        </div>
+        <ul class="mobile-menu-nav navbar-nav">
+            <li class="nav-item"><a class="nav-link active fw-bold" href="index.html">🏠 Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">📦 Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">📂 Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="cart.html">🛒 Cart</a></li>
+            <li class="nav-item"><a class="nav-link fw-bold" href="my-orders.html">📋 Orders</a></li>
+        </ul>
+    </div>
+
+    <!-- CAROUSEL -->
+    <div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="la.jpg" alt="Big Sale" class="d-block w-100">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>Big Sale</h2>
+                    <p>Up to 50% Off Everything</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="chicago.jpg" alt="New Arrivals" class="d-block w-100">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>New Arrivals</h2>
+                    <p>Latest Collection Just In</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="ny.jpg" alt="Best Deals" class="d-block w-100">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>Best Deals</h2>
+                    <p>Limited Time Offer</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+        <h2>Shop By Category</h2>
+        <div class="category-grid">
+            <div class="cat-card" onclick="window.location.href='categories.html'">📱 Electronics</div>
+            <div class="cat-card" onclick="window.location.href='categories.html'">👗 Fashion</div>
+            <div class="cat-card" onclick="window.location.href='categories.html'">🏠 Home</div>
+            <div class="cat-card" onclick="window.location.href='categories.html'">💼 Accessories</div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products">
+        <h2>Featured Products</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="phone.jpg" alt="Smart Phone">
+                <h3>Smart Phone</h3>
+                <p>₹15,000</p>
+                <button onclick="addToCart('Smart Phone', 15000, 'phone.jpg')">🛒 Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="laptop.jpg" alt="Laptop">
+                <h3>Laptop</h3>
+                <p>₹50,000</p>
+                <button onclick="addToCart('Laptop', 50000, 'laptop.jpg')">🛒 Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="headphone.jpg" alt="Headphones">
+                <h3>Headphones</h3>
+                <p>₹2,000</p>
+                <button onclick="addToCart('Headphones', 2000, 'headphone.jpg')">🛒 Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="shoes.jpg" alt="Shoes">
+                <h3>Shoes</h3>
+                <p>₹3,000</p>
+                <button onclick="addToCart('Shoes', 3000, 'shoes.jpg')">🛒 Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="watch.jpg" alt="Smart Watch">
+                <h3>Smart Watch</h3>
+                <p>₹4,999</p>
+                <button onclick="addToCart('Smart Watch', 4999, 'watch.jpg')">🛒 Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="tshirt.jpg" alt="T-Shirt">
+                <h3>Casual T-Shirt</h3>
+                <p>₹999</p>
+                <button onclick="addToCart('Casual T-Shirt', 999, 'tshirt.jpg')">🛒 Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFER BANNER -->
+    <section class="offer-banner">
+        <h2>🔥 Special Mega Sale</h2>
+        <p style="font-size: 1.4rem; margin-bottom: 2rem;">Get Up To 50% Off On Selected Products</p>
+        <button onclick="window.location.href='products.html'">🛍️ Shop Now</button>
+    </section>
+
+    <!-- FOOTER - SAME AS ALL PAGES -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>🛒 ShopEasy</h3>
+                <p style="color: #bdc3c7; line-height: 1.6;">Your trusted online shopping partner delivering premium
+                    quality products across India.</p>
+            </div>
+            <div class="footer-box">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">🏠 Home</a></li>
+                    <li><a href="products.html">📦 Products</a></li>
+                    <li><a href="categories.html">📂 Categories</a></li>
+                    <li><a href="cart.html">🛒 Cart</a></li>
+                    <li><a href="my-orders.html">📋 Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-box">
+                <h4>Support</h4>
+                <p><strong>Email:</strong> support@shopeasy.com</p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+                <p><strong>Hyderabad, Telangana</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ShopEasy | All Rights Reserved | Made with ❤️ in Hyderabad</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // MOBILE MENU FUNCTIONS - SAME AS ALL PAGES
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('show');
+            document.getElementById('menuOverlay').classList.toggle('show');
+            document.body.classList.toggle('menu-open');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('show');
+            document.getElementById('menuOverlay').classList.remove('show');
+            document.body.classList.remove('menu-open');
+        }
+
+        // CART FUNCTIONALITY - IMPROVED
+        function addToCart(name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1, image });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            // NICE TOAST NOTIFICATION
+            const toast = document.createElement('div');
+            toast.innerHTML = `✅ ${name} added to cart!`;
+            toast.style.cssText = `
+                position: fixed; top: 20px; right: 20px; background: linear-gradient(135deg, #10b981, #059669);
+                color: white; padding: 1rem 2rem; border-radius: 15px; font-weight: 700;
+                box-shadow: 0 15px 40px rgba(16,185,129,0.4); z-index: 9999; transform: translateX(400px);
+                transition: all 0.4s ease;
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.style.transform = 'translateX(0)', 10);
+            setTimeout(() => {
+                toast.style.transform = 'translateX(400px)';
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // INIT
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.mobile-menu-nav .nav-link, .cat-card').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+        });
+    </script>
+</body>
+
+</html>

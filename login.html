@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ShopEasy - Login</title>
+
+    <!-- Bootstrap 5 CSS (matches your cart) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* ========================================
+           PERFECT LOGIN - MATCHES YOUR CART DESIGN
+        ======================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow-x: hidden;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .auth-box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b);
+        }
+
+        .auth-box.animate {
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+
+        .auth-box h2 {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            color: transparent;
+            /* 1️⃣ FIRST */
+            -webkit-text-fill-color: transparent;
+            /* 2️⃣ SECOND */
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            /* 3️⃣ THIRD */
+            -webkit-background-clip: text;
+            /* 4️⃣ LAST */
+            background-clip: text;
+            /* 5️⃣ STANDARD */
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+
+        .input-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 1rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1.2rem 1rem 1.2rem 2.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 500;
+            background: #f9fafb;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* PHONE ICON */
+        .input-group:nth-child(1) input {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 1rem center;
+            background-size: 20px;
+            padding-left: 3.5rem;
+        }
+
+        /* PASSWORD WRAPPER */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-group input {
+            padding-right: 3.5rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 1rem center;
+            background-size: 20px;
+            padding-left: 3.5rem;
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: #6b7280;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .toggle-pass:hover {
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* ERROR MESSAGES */
+        .error {
+            color: #ef4444;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            display: block;
+            min-height: 1.25rem;
+        }
+
+        /* FORGOT PASSWORD */
+        .forgot {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .forgot a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .forgot a:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        /* BUTTON */
+        .btn {
+            width: 100%;
+            padding: 1.3rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* TOGGLE TEXT */
+        .toggle-text {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .toggle-text span {
+            color: #3b82f6;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .toggle-text span:hover {
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 480px) {
+            .auth-box {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SUCCESS STATE */
+        .success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+            border-color: #10b981 !important;
+            animation: successPulse 0.6s ease;
+        }
+
+        @keyframes successPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        /* FLOATING LOGO */
+        .floating-logo {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            opacity: 0.1;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- FLOATING LOGO -->
+    <div class="floating-logo">🛒</div>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2 id="formTitle">Sign In</h2>
+
+            <form id="authForm">
+                <div class="input-group">
+                    <label>📱 Phone Number</label>
+                    <input type="text" id="phone" placeholder="+91 98765 43210" maxlength="10">
+                    <small class="error" id="phoneError"></small>
+                </div>
+
+                <div class="input-group password-group">
+                    <label>🔒 Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Enter your password">
+                        <button type="button" class="toggle-pass" onclick="togglePassword()"
+                            title="Show/Hide Password">👁</button>
+                    </div>
+                    <small class="error" id="passError"></small>
+                </div>
+
+                <div class="forgot">
+                    <a href="#" onclick="alert('Password reset link sent to your email!')">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+
+            <p class="toggle-text">
+                Don't have an account?
+                <span onclick="toggleForm()">Create Account</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let isLogin = true;
+
+        /* ===============================
+           TOGGLE LOGIN / REGISTER
+        =================================*/
+        function toggleForm() {
+            const box = document.querySelector(".auth-box");
+            const title = document.getElementById("formTitle");
+            const button = document.querySelector(".btn");
+            const toggleText = document.querySelector(".toggle-text");
+
+            // Add animation
+            box.classList.add("animate");
+
+            setTimeout(() => {
+                if (isLogin) {
+                    title.innerHTML = "Create Account";
+                    button.innerHTML = "Register";
+                    toggleText.innerHTML = 'Already have an account? <span onclick="toggleForm()">Sign In</span>';
+                    isLogin = false;
+                } else {
+                    title.innerHTML = "Sign In";
+                    button.innerHTML = "Sign In";
+                    toggleText.innerHTML = 'Don\'t have an account? <span onclick="toggleForm()">Create Account</span>';
+                    isLogin = true;
+                }
+
+                // Remove animation
+                box.classList.remove("animate");
+            }, 200);
+        }
+
+        /* ===============================
+           SHOW / HIDE PASSWORD
+        =================================*/
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const toggleBtn = document.querySelector(".toggle-pass");
+
+            if (password.type === "password") {
+                password.type = "text";
+                toggleBtn.textContent = "🙈";
+            } else {
+                password.type = "password";
+                toggleBtn.textContent = "👁";
+            }
+        }
+
+        /* ===============================
+           FORM VALIDATION & SUBMIT
+        =================================*/
+        document.getElementById("authForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let phone = document.getElementById("phone").value.trim();
+            let password = document.getElementById("password").value.trim();
+
+            let phoneError = document.getElementById("phoneError");
+            let passError = document.getElementById("passError");
+            let submitBtn = document.querySelector(".btn");
+
+            let valid = true;
+
+            // Reset errors & styles
+            phoneError.innerText = "";
+            passError.innerText = "";
+            submitBtn.classList.remove("success");
+
+            /* PHONE VALIDATION */
+            if (phone === "") {
+                phoneError.innerText = "📱 Phone number is required";
+                document.getElementById("phone").focus();
+                valid = false;
+            } else if (!/^[6-9][0-9]{9}$/.test(phone)) {
+                phoneError.innerText = "Enter valid 10 digit Indian number";
+                document.getElementById("phone").focus();
+                valid = false;
+            }
+
+            /* PASSWORD VALIDATION */
+            if (password === "") {
+                passError.innerText = "🔒 Password is required";
+                document.getElementById("password").focus();
+                valid = false;
+            } else if (password.length < 6) {
+                passError.innerText = "Password must be at least 6 characters";
+                document.getElementById("password").focus();
+                valid = false;
+            }
+
+            /* SUCCESS */
+            if (valid) {
+                submitBtn.classList.add("success");
+                submitBtn.innerHTML = "✅ Success!";
+
+                if (isLogin) {
+                    setTimeout(() => {
+                        alert("Login Successful! 🎉 Redirecting to dashboard...");
+                        // window.location.href = "dashboard.html";
+                    }, 800);
+                } else {
+                    setTimeout(() => {
+                        alert("Account Created Successfully! 🎉 Please login now.");
+                        toggleForm(); // Switch back to login
+                    }, 800);
+                }
+
+                // Reset form after delay
+                setTimeout(() => {
+                    document.getElementById("authForm").reset();
+                    submitBtn.classList.remove("success");
+                    submitBtn.innerHTML = isLogin ? "Sign In" : "Register";
+                }, 2000);
+            }
+        });
+
+        /* AUTO-FOCUS */
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById("phone").focus();
+        });
+
+        /* ENTER KEY ON PASSWORD -> SUBMIT */
+        document.getElementById("password").addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                document.getElementById("authForm").dispatchEvent(new Event('submit'));
+            }
+        });
+    </script>
+    </head>
+</body>
+
+</html>
